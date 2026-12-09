@@ -1,0 +1,5 @@
+{"code-runner.executorMap": {
+    "cpp": "cd \"$dir\" && mkdir -p build && g++ -g \"$fileName\" -o \"build/$fileNameWithoutExt\" && \"./build/$fileNameWithoutExt\""
+},
+"code-runner.fileDirectoryAsCwd": true
+}
