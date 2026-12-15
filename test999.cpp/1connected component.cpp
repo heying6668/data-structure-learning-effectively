@@ -11,7 +11,7 @@ struct Graph{
     int n;
     int m;
 };
-
+//算法思想：外层dfs循环遍历所有顶点，遇到未访问的顶点就递归一次，每次递归的顶点构成一个连通分量，时间复杂度为O(n+e)
 void dfs(Graph& g, int u, vector<int>& vis){
     vis[u]=1;
     cout<<u<<" ";// 输出当前连通分量的顶点
@@ -39,39 +39,4 @@ void count(Graph& g){
         }
     }
     cout<<cnt<<endl;//连通分量总数
-}
-
-struct Edge{
-    int to;
-    Edge* next;
-};
-struct Graph{
-    vector<Edge*> head;
-    int n;
-    int m;
-};
-void dfs1(Graph&g, int u, vector<int>vis){
-    vis[u]=1;
-    cout<<u<<" ";
-
-    Edge* cur=g.head[u];
-    while(cur){
-        if(!vis[cur->to]){
-            dfs(g,cur->to,vis);
-        }
-        cur=cur->next;
-    }
-}
-void count1(Graph& g){
-    int cnt=0;
-    vector<int> vis(g.n,0);
-    for(int i=0;i<g.n;i++){
-        if(!vis[i]){
-            cnt++;
-            cout<<"di"<<cnt<<"ge";
-            dfs(g,i,vis);
-            cout<<endl;
-        }
-    }
-    cout<<cnt<<endl;
 }
