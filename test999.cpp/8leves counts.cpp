@@ -15,7 +15,7 @@ void count(TreeNode* root, int depth, int i,int& sum){
         sum++;
     }
     count(root->left,depth+1,i,sum);
-    count(root->right,depth,i,sum);
+    count(root->right,depth+1,i,sum);
 }
 
 int getcount(TreeNode* root,int i){
